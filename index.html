@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namma Rasooi | Authentic Indian Cuisine</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Panel Modal -->
+    <div class="admin-modal-overlay" id="adminModalOverlay">
+        <div class="admin-modal">
+            <!-- Corner Decorations -->
+            <div class="admin-corner-decor top-left"></div>
+            <div class="admin-corner-decor top-right"></div>
+            <div class="admin-corner-decor bottom-left"></div>
+            <div class="admin-corner-decor bottom-right"></div>
+            
+            <!-- Animated Background Glow -->
+            <div class="admin-glow-bg"></div>
+            
+            <div class="admin-modal-header">
+                <div class="header-pattern"></div>
+                <div class="admin-header-content">
+                    <div class="admin-icon-wrap">
+                        <div class="icon-pulse"></div>
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="admin-header-text">
+                        <span class="admin-badge"><i class="fas fa-star"></i> Chef's Panel</span>
+                        <h2>Add New Dish</h2>
+                        <p>Create a delicious addition to your menu</p>
+                    </div>
+                </div>
+                <button class="admin-modal-close" id="adminModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form class="admin-form" id="addDishForm">
+                <!-- Progress Steps -->
+                <div class="form-progress">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-icon"><i class="fas fa-info"></i></span>
+                        <span class="step-label">Info</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-icon"><i class="fas fa-sliders-h"></i></span>
+                        <span class="step-label">Details</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-icon"><i class="fas fa-check"></i></span>
+                        <span class="step-label">Done</span>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="section-info">
+                            <span class="section-title">Basic Information</span>
+                            <span class="section-subtitle">Enter dish name and description</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group modern-input">
+                        <div class="input-wrapper">
+                            <span class="input-icon"><i class="fas fa-tag"></i></span>
+                            <input type="text" id="dishName" name="dishName" required placeholder="Enter dish name">
+                            <span class="input-border"></span>
+                        </div>
+                        <label for="dishName">Dish Name</label>
+                    </div>
+                    
+                    <div class="form-group modern-input">
+                        <div class="input-wrapper textarea-wrapper">
+                            <span class="input-icon"><i class="fas fa-align-left"></i></span>
+                            <textarea id="dishDescription" name="dishDescription" required placeholder="Describe the dish flavors, ingredients..."></textarea>
+                            <span class="input-border"></span>
+                        </div>
+                        <label for="dishDescription">Description</label>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="section-info">
+                            <span class="section-title">Dish Details</span>
+                            <span class="section-subtitle">Set price, category and type</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group modern-input">
+                            <div class="input-wrapper price-input">
+                                <span class="currency-badge">₹</span>
+                                <input type="number" id="dishPrice" name="dishPrice" required placeholder="250" min="1">
+                                <span class="input-border"></span>
+                            </div>
+                            <label for="dishPrice">Price</label>
+                        </div>
+                        <div class="form-group modern-input">
+                            <div class="input-wrapper select-wrapper">
+                                <span class="input-icon"><i class="fas fa-layer-group"></i></span>
+                                <select id="dishCategory" name="dishCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="south-indian">🥘 South Indian</option>
+                                    <option value="north-indian">🍛 North Indian</option>
+                                    <option value="thalis">🍽️ Thalis</option>
+                                    <option value="breads">🫓 Breads & Rice</option>
+                                    <option value="desserts">🍮 Desserts</option>
+                                </select>
+                                <span class="select-arrow"><i class="fas fa-chevron-down"></i></span>
+                                <span class="input-border"></span>
+                            </div>
+                            <label for="dishCategory">Category</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group food-type-group">
+                        <label class="type-label"><i class="fas fa-leaf"></i> Food Type</label>
+                        <div class="toggle-cards">
+                            <input type="radio" id="typeVeg" name="dishType" value="vegetarian" checked>
+                            <label for="typeVeg" class="toggle-card veg">
+                                <div class="card-icon">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <span class="card-text">Vegetarian</span>
+                                <span class="card-check"><i class="fas fa-check"></i></span>
+                            </label>
+                            <input type="radio" id="typeNonVeg" name="dishType" value="non-vegetarian">
+                            <label for="typeNonVeg" class="toggle-card non-veg">
+                                <div class="card-icon">
+                                    <i class="fas fa-drumstick-bite"></i>
+                                </div>
+                                <span class="card-text">Non-Veg</span>
+                                <span class="card-check"><i class="fas fa-check"></i></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group modern-input">
+                        <div class="input-wrapper">
+                            <span class="input-icon"><i class="fas fa-image"></i></span>
+                            <input type="url" id="dishImage" name="dishImage" placeholder="https://example.com/dish.jpg">
+                            <span class="input-border"></span>
+                        </div>
+                        <label for="dishImage">Image URL (Optional)</label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelAddDish">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Cancel</span>
+                    </button>
+                    <button type="submit" class="btn-add-dish">
+                        <span class="btn-content">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Add to Menu</span>
+                        </span>
+                        <span class="btn-shine"></span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="admin-success-message" id="adminSuccessMessage">
+                <div class="success-confetti"></div>
+                <div class="success-animation">
+                    <div class="success-circle">
+                        <div class="success-ring"></div>
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <div class="success-text">
+                    <h3>🎉 Dish Added Successfully!</h3>
+                    <p>Your new dish is now live on the menu</p>
+                </div>
+                <button class="btn-add-another" onclick="resetAdminForm()">
+                    <i class="fas fa-plus"></i> Add Another Dish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="Logo.jpeg" alt="Namma Rasooi Logo" class="logo-img">
+                <span class="logo-text">Namma Rasooi</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#specials" class="nav-link">Specials</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="nav-link btn-admin" id="adminPanelBtn"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="#contact" class="nav-link btn-reserve">Order Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1630383249896-424e482df921?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1523987355523-c7b5b0723c6a?w=1920&q=80');">
+                <div class="slide-overlay"></div>
+            </div>
+        </div>
+        
+        <!-- Dynamic Hero Decorations -->
+        <div class="hero-decorations">
+            <!-- Animated Mandala Rings -->
+            <div class="mandala-ring ring1"></div>
+            <div class="mandala-ring ring2"></div>
+            <div class="mandala-ring ring3"></div>
+            
+            <!-- Floating Spice Elements -->
+            <div class="floating-spice spice1">🌶️</div>
+            <div class="floating-spice spice2">🍃</div>
+            <div class="floating-spice spice3">⭐</div>
+            <div class="floating-spice spice4">🌿</div>
+            <div class="floating-spice spice5">✨</div>
+            <div class="floating-spice spice6">🌶️</div>
+            
+            <!-- Glowing Orbs -->
+            <div class="glow-orb orb1"></div>
+            <div class="glow-orb orb2"></div>
+            <div class="glow-orb orb3"></div>
+            
+            <!-- Animated Lines -->
+            <svg class="hero-lines" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+                <path class="line-path line1" d="M0,540 Q480,400 960,540 T1920,540" />
+                <path class="line-path line2" d="M0,600 Q480,450 960,600 T1920,600" />
+            </svg>
+            
+            <!-- Sparkle Particles -->
+            <div class="sparkle-container" id="sparkleContainer"></div>
+            
+            <!-- Light Rays -->
+            <div class="light-rays">
+                <div class="ray ray1"></div>
+                <div class="ray ray2"></div>
+                <div class="ray ray3"></div>
+                <div class="ray ray4"></div>
+                <div class="ray ray5"></div>
+            </div>
+            
+            <!-- Floating Food Elements -->
+            <div class="floating-food food1">
+                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=150&q=80" alt="Biryani">
+            </div>
+            <div class="floating-food food2">
+                <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=150&q=80" alt="Curry">
+            </div>
+            <div class="floating-food food3">
+                <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=150&q=80" alt="Naan">
+            </div>
+            <div class="floating-food food4">
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=150&q=80" alt="Samosa">
+            </div>
+            <div class="floating-food food5">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=150&q=80" alt="Tandoori">
+            </div>
+            
+            <!-- Corner Decorations -->
+            <div class="corner-decor top-left"></div>
+            <div class="corner-decor top-right"></div>
+            <div class="corner-decor bottom-left"></div>
+            <div class="corner-decor bottom-right"></div>
+            
+            <!-- Animated Border -->
+            <svg class="hero-border" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <rect class="border-line" x="2" y="2" width="96" height="96" rx="2"/>
+            </svg>
+        </div>
+        
+        <!-- Film Grain Overlay -->
+        <div class="film-grain"></div>
+        
+        <!-- Prismatic Light Sweep -->
+        <div class="prismatic-light"></div>
+        
+        <!-- Morphing Blob Background -->
+        <div class="morphing-blob-container">
+            <div class="morph-blob blob1"></div>
+            <div class="morph-blob blob2"></div>
+        </div>
+        
+        <!-- Animated Gradient Overlay -->
+        <div class="hero-gradient-overlay"></div>
+        
+        <!-- Cursor Glow Effect -->
+        <div class="cursor-glow" id="cursorGlow"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🏆 Award Winning Cuisine</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line"><span class="word">Taste</span> <span class="word">the</span></span>
+                <span class="title-line highlight" data-text="Soul of India"><span class="word">Soul</span> <span class="word">of</span> <span class="word">India</span></span>
+            </h1>
+            <p class="hero-subtitle">
+                <span class="subtitle-text" id="typingText"></span>
+                <span class="typing-cursor">|</span>
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="50">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Authentic Recipes</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-count="100">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Dishes</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-count="50">0</span><span class="stat-plus">K+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">
+                    <span>View Menu</span>
+                    <i class="fas fa-utensils"></i>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <span>Place Order</span>
+                    <i class="fas fa-shopping-bag"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slider Navigation Arrows -->
+        <button class="slider-arrow slider-prev" id="sliderPrev" aria-label="Previous slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-arrow slider-next" id="sliderNext" aria-label="Next slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="hero-slider-dots">
+            <span class="dot active" data-slide="0"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="1"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="2"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="3"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="4"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="5"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="6"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="7"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="8"><span class="dot-progress"></span></span>
+            <span class="dot" data-slide="9"><span class="dot-progress"></span></span>
+        </div>
+
+        <!-- Slide Progress Bar -->
+        <div class="slide-progress-container">
+            <div class="slide-progress-bar" id="slideProgressBar"></div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="mandala-pattern"></div>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80" alt="Traditional Indian Cooking" loading="lazy">
+                        <div class="image-decoration"></div>
+                    </div>
+                    <div class="experience-badge">
+                        <span class="years">NEW</span>
+                        <span class="text">Fresh Beginning</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-tag">Our Story</span>
+                    <h2 class="section-title">Welcome to Namma Rasooi</h2>
+                    <div class="gold-divider">
+                        <span></span>
+                        <i class="fas fa-om"></i>
+                        <span></span>
+                    </div>
+                    <p class="about-text">
+                        Namma Rasooi, meaning "Our Kitchen" in Kannada, is a new family-owned restaurant bringing the authentic taste of Indian home cooking to your table. We serve dishes made with love, using traditional recipes passed down through generations in our family.
+                    </p>
+                    <p class="about-text">
+                        Every dish at Namma Rasooi tells a story – from the aromatic spices hand-picked from local markets to the fresh vegetables sourced from trusted farmers. We believe in preserving the essence of Indian cuisine while presenting it with a contemporary touch.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <span>Made with Love</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>Fresh Ingredients</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>Family Recipes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Delicious Offerings</span>
+                <h2 class="section-title">Our Menu</h2>
+                <div class="gold-divider">
+                    <span></span>
+                    <i class="fas fa-utensils"></i>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="south-indian">South Indian</button>
+                <button class="category-btn" data-category="north-indian">North Indian</button>
+                <button class="category-btn" data-category="thalis">Thalis</button>
+                <button class="category-btn" data-category="breads">Breads & Rice</button>
+                <button class="category-btn" data-category="desserts">Desserts</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- South Indian Items -->
+                <div class="menu-card" data-category="south-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1668236543090-82eb5eaf64e1?w=400&h=300&fit=crop" alt="Masala Dosa" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Masala Dosa</h3>
+                        <p>Crispy rice crepe filled with spiced potato, served with sambar and chutneys</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹150</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="south-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&h=300&fit=crop" alt="Idli Vada" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Idli Vada Combo</h3>
+                        <p>Soft steamed rice cakes with crispy lentil fritters, sambar and chutneys</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹120</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="south-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=400&h=300&fit=crop" alt="Uttapam" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Onion Uttapam</h3>
+                        <p>Thick rice pancake topped with onions and tomatoes, served with sambar</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹130</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- North Indian Items -->
+                <div class="menu-card" data-category="north-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&h=300&fit=crop" alt="Butter Chicken" loading="lazy">
+                        <span class="menu-badge non-vegetarian">Non-Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Butter Chicken</h3>
+                        <p>Tender chicken in rich, creamy tomato-based gravy with butter and spices</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹350</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="north-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&h=300&fit=crop" alt="Paneer Tikka" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Paneer Tikka Masala</h3>
+                        <p>Grilled cottage cheese cubes in spiced creamy tomato gravy</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹280</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="north-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=300&fit=crop" alt="Dal Makhani" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Dal Makhani</h3>
+                        <p>Creamy black lentils slow-cooked overnight with butter and cream</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹220</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thalis -->
+                <div class="menu-card" data-category="thalis">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop" alt="South Indian Thali" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>South Indian Thali</h3>
+                        <p>Complete meal with rice, sambar, rasam, kootu, poriyal, curd, and sweets</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹299</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="thalis">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=400&h=300&fit=crop" alt="Rajasthani Thali" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Rajasthani Thali</h3>
+                        <p>Dal bati churma, gatte ki sabzi, ker sangri, roti, rice, and dessert</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹399</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breads & Rice -->
+                <div class="menu-card" data-category="breads">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&h=300&fit=crop" alt="Biryani" loading="lazy">
+                        <span class="menu-badge non-vegetarian">Non-Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Hyderabadi Biryani</h3>
+                        <p>Fragrant basmati rice layered with spiced meat, saffron, and caramelized onions</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹320</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="breads">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=400&h=300&fit=crop" alt="Naan" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Butter Naan</h3>
+                        <p>Soft leavened bread brushed with butter, baked in tandoor</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹60</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-card" data-category="desserts">
+                    <div class="menu-card-image">
+                        <img src="Gulab jaun.avif" alt="Gulab Jamun" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Gulab Jamun</h3>
+                        <p>Soft milk dumplings soaked in rose-flavored sugar syrup</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹100</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="desserts">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1666190020955-eb62c6a1b403?w=400&h=300&fit=crop" alt="Rasmalai" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Rasmalai</h3>
+                        <p>Soft cottage cheese patties in sweetened, cardamom-flavored milk</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹120</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional South Indian Items -->
+                <div class="menu-card" data-category="south-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=400&h=300&fit=crop" alt="Rava Dosa" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Rava Dosa</h3>
+                        <p>Crispy semolina crepe with onions and curry leaves, served with chutneys</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹140</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="south-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1626132647523-66d3e8d0e7ad?w=400&h=300&fit=crop" alt="Medu Vada" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Medu Vada</h3>
+                        <p>Crispy golden lentil donuts served with sambar and coconut chutney</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹90</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="south-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=400&h=300&fit=crop" alt="Pongal" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Ven Pongal</h3>
+                        <p>Comfort rice and lentil dish with pepper, cumin and ghee</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹110</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="south-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=400&h=300&fit=crop" alt="Chettinad Chicken" loading="lazy">
+                        <span class="menu-badge non-vegetarian">Non-Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Chettinad Chicken</h3>
+                        <p>Fiery South Indian chicken curry with freshly ground spices</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹320</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional North Indian Items -->
+                <div class="menu-card" data-category="north-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&h=300&fit=crop" alt="Chicken Tikka" loading="lazy">
+                        <span class="menu-badge non-vegetarian">Non-Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Chicken Tikka</h3>
+                        <p>Succulent tandoor-grilled chicken marinated in yogurt and spices</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹290</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="north-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1618449840665-9ed506d73a34?w=400&h=300&fit=crop" alt="Palak Paneer" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Palak Paneer</h3>
+                        <p>Cottage cheese cubes in creamy spinach gravy with mild spices</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹260</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="north-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1545247181-516773cae754?w=400&h=300&fit=crop" alt="Mutton Rogan Josh" loading="lazy">
+                        <span class="menu-badge non-vegetarian">Non-Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Mutton Rogan Josh</h3>
+                        <p>Aromatic Kashmiri lamb curry with rich red gravy and whole spices</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹420</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="north-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1631292784640-2b24be784d5d?w=400&h=300&fit=crop" alt="Malai Kofta" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Malai Kofta</h3>
+                        <p>Fried paneer-potato balls in rich, creamy cashew gravy</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹280</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="north-indian">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1631452180539-96aca7d48617?w=400&h=300&fit=crop" alt="Shahi Paneer" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Shahi Paneer</h3>
+                        <p>Royal cottage cheese curry with cream, nuts and aromatic spices</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹290</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Thalis -->
+                <div class="menu-card" data-category="thalis">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&h=300&fit=crop" alt="Punjabi Thali" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Punjabi Thali</h3>
+                        <p>Dal makhani, paneer, chole, naan, rice, raita and kheer</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹349</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="thalis">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop" alt="Non-Veg Thali" loading="lazy">
+                        <span class="menu-badge non-vegetarian">Non-Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Non-Veg Thali</h3>
+                        <p>Chicken curry, fish fry, dal, rice, naan, salad and dessert</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹449</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Breads & Rice -->
+                <div class="menu-card" data-category="breads">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1642821373181-696a54913e93?w=400&h=300&fit=crop" alt="Veg Biryani" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Vegetable Biryani</h3>
+                        <p>Fragrant basmati rice with mixed vegetables and aromatic spices</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹220</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="breads">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop" alt="Garlic Naan" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Garlic Naan</h3>
+                        <p>Soft tandoor bread topped with garlic, butter and coriander</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹70</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="breads">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?w=400&h=300&fit=crop" alt="Lemon Rice" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Lemon Rice</h3>
+                        <p>Tangy rice with lemon juice, mustard seeds and peanuts</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹130</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="breads">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&h=300&fit=crop" alt="Chicken Biryani" loading="lazy">
+                        <span class="menu-badge non-vegetarian">Non-Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Chicken Biryani</h3>
+                        <p>Aromatic basmati rice layered with spiced chicken and saffron</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹280</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="breads">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1600628421066-f6bda6a7b976?w=400&h=300&fit=crop" alt="Aloo Paratha" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Aloo Paratha</h3>
+                        <p>Crispy whole wheat bread stuffed with spiced potato, served with curd</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹90</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Desserts -->
+                <div class="menu-card" data-category="desserts">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=300&fit=crop" alt="Kheer" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Badam Kheer</h3>
+                        <p>Creamy rice pudding with almonds, cardamom and saffron</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹90</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="desserts">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1666190020821-c2a3d3936a16?w=400&h=300&fit=crop" alt="Jalebi" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Hot Jalebi</h3>
+                        <p>Crispy spiral sweets soaked in warm sugar syrup with saffron</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹80</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="desserts">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1632431307322-089a81f7461f?w=400&h=300&fit=crop" alt="Gajar Halwa" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Gajar Ka Halwa</h3>
+                        <p>Traditional carrot dessert slow-cooked in milk with nuts</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹110</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="desserts">
+                    <div class="menu-card-image">
+                        <img src="https://images.unsplash.com/photo-1582716401301-b2407dc7563d?w=400&h=300&fit=crop" alt="Kulfi" loading="lazy">
+                        <span class="menu-badge vegetarian">Veg</span>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Malai Kulfi</h3>
+                        <p>Traditional Indian ice cream with cardamom, pistachios and cream</p>
+                        <div class="menu-card-footer">
+                            <span class="price">₹85</span>
+                            <button class="add-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Dishes Section -->
+    <section class="specials" id="specials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Chef's Selection</span>
+                <h2 class="section-title">Special Dishes</h2>
+                <div class="gold-divider">
+                    <span></span>
+                    <i class="fas fa-star"></i>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="specials-carousel">
+                <button class="carousel-btn prev" id="prevSpecial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="specials-track" id="specialsTrack">
+                    <div class="special-card">
+                        <div class="banana-leaf-plate">
+                            <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80" alt="Grand Thali" loading="lazy">
+                            <div class="chef-badge">
+                                <i class="fas fa-award"></i>
+                                <span>Chef's Pick</span>
+                            </div>
+                        </div>
+                        <div class="special-content">
+                            <h3>Namma Grand Thali</h3>
+                            <p>A royal feast featuring 12 items including desserts</p>
+                            <span class="special-price">₹549</span>
+                        </div>
+                    </div>
+
+                    <div class="special-card">
+                        <div class="banana-leaf-plate">
+                            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80" alt="Dum Biryani" loading="lazy">
+                            <div class="chef-badge">
+                                <i class="fas fa-award"></i>
+                                <span>Chef's Pick</span>
+                            </div>
+                        </div>
+                        <div class="special-content">
+                            <h3>Lucknowi Dum Biryani</h3>
+                            <p>Slow-cooked aromatic biryani with tender meat pieces</p>
+                            <span class="special-price">₹399</span>
+                        </div>
+                    </div>
+
+                    <div class="special-card">
+                        <div class="banana-leaf-plate">
+                            <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80" alt="Chettinad Chicken" loading="lazy">
+                            <div class="chef-badge">
+                                <i class="fas fa-award"></i>
+                                <span>Chef's Pick</span>
+                            </div>
+                        </div>
+                        <div class="special-content">
+                            <h3>Chettinad Chicken</h3>
+                            <p>Fiery South Indian chicken with fresh ground spices</p>
+                            <span class="special-price">₹380</span>
+                        </div>
+                    </div>
+
+                    <div class="special-card">
+                        <div class="banana-leaf-plate">
+                            <img src="https://images.unsplash.com/photo-1668236543090-82eb5eace950?w=400&q=80" alt="Ghee Roast Dosa" loading="lazy">
+                            <div class="chef-badge">
+                                <i class="fas fa-award"></i>
+                                <span>Chef's Pick</span>
+                            </div>
+                        </div>
+                        <div class="special-content">
+                            <h3>Ghee Roast Dosa</h3>
+                            <p>Extra crispy dosa roasted in pure ghee with special filling</p>
+                            <span class="special-price">₹180</span>
+                        </div>
+                    </div>
+
+                    <div class="special-card">
+                        <div class="banana-leaf-plate">
+                            <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&q=80" alt="Malabar Fish Curry" loading="lazy">
+                            <div class="chef-badge">
+                                <i class="fas fa-award"></i>
+                                <span>Chef's Pick</span>
+                            </div>
+                        </div>
+                        <div class="special-content">
+                            <h3>Malabar Fish Curry</h3>
+                            <p>Coastal Kerala fish curry with coconut and kokum</p>
+                            <span class="special-price">₹340</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn next" id="nextSpecial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose" id="why-choose">
+        <div class="why-choose-bg-decor"></div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Promise</span>
+                <div class="why-choose-animated-title">
+                  <span class="floating-icon left"><i class="fas fa-star"></i></span>
+                  <h2 class="section-title why-choose-animated-text">
+                    Why Choose Namma Rasooi
+                    <span class="animated-underline"></span>
+                  </h2>
+                  <span class="floating-icon right"><i class="fas fa-utensils"></i></span>
+                </div>
+                <div class="gold-divider">
+                    <span></span>
+                    <i class="fas fa-heart"></i>
+                    <span></span>
+                </div>
+                <p class="section-subtitle">Experience the warmth of Indian hospitality with every bite</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <i class="fas fa-mortar-pestle"></i>
+                        </div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Authentic Indian Taste</h3>
+                    <p>Traditional recipes preserved through generations for genuine flavors that transport you to the heart of India</p>
+                    <div class="feature-number">01</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Hygienic Kitchen</h3>
+                    <p>FSSAI certified kitchen with highest standards of cleanliness and food safety protocols</p>
+                    <div class="feature-number">02</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Fresh Ingredients</h3>
+                    <p>Locally sourced vegetables and hand-picked premium spices delivered fresh every morning</p>
+                    <div class="feature-number">03</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Family Recipes</h3>
+                    <p>Secret recipes passed down through three generations, prepared with love and care</p>
+                    <div class="feature-number">04</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Quick Service</h3>
+                    <p>Hot and fresh food served promptly without compromising on quality or taste</p>
+                    <div class="feature-number">05</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Made with Love</h3>
+                    <p>Every dish crafted with passion and dedication to give you a memorable dining experience</p>
+                    <div class="feature-number">06</div>
+                </div>
+            </div>
+
+            <div class="why-choose-stats">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="stat-number" data-count="50">50+</div>
+                    <div class="stat-label">Dishes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                    <div class="stat-number" data-count="10000">10K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-number" data-count="15">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2 class="section-title">What Our Guests Say</h2>
+                <div class="gold-divider">
+                    <span></span>
+                    <i class="fas fa-quote-right"></i>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="reviews-carousel">
+                <button class="carousel-btn prev" id="prevReview">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="reviews-track" id="reviewsTrack">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya Sharma" loading="lazy">
+                            <div class="reviewer-info">
+                                <h4>Priya Sharma</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"The best South Indian food I've had outside of Chennai! The sambar reminded me of my grandmother's cooking. Truly authentic and delicious!"</p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rahul Menon" loading="lazy">
+                            <div class="reviewer-info">
+                                <h4>Rahul Menon</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"Namma Rasooi is our family's go-to restaurant for celebrations. The thali is unmatched and the service is always warm and welcoming."</p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Anjali Patel" loading="lazy">
+                            <div class="reviewer-info">
+                                <h4>Anjali Patel</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"The Hyderabadi Biryani here is to die for! Every grain of rice is perfectly flavored. A must-visit for biryani lovers!"</p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Vikram Singh" loading="lazy">
+                            <div class="reviewer-info">
+                                <h4>Vikram Singh</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"As a food critic, I've eaten at countless Indian restaurants. Namma Rasooi stands out for its authenticity and attention to detail."</p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://randomuser.me/api/portraits/women/90.jpg" alt="Meera Krishnan" loading="lazy">
+                            <div class="reviewer-info">
+                                <h4>Meera Krishnan</h4>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"The filter coffee and Mysore pak are heavenly! It feels like a piece of Karnataka right here. Thank you Namma Rasooi!"</p>
+                    </div>
+                </div>
+
+                <button class="carousel-btn next" id="nextReview">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag">Get in Touch</span>
+                    <h2 class="section-title">Visit Us Today</h2>
+                    <div class="gold-divider left">
+                        <span></span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span></span>
+                    </div>
+
+                    <div class="info-items">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-location-dot"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Address</h4>
+                                <p>123 Spice Lane, Koramangala<br>Bengaluru, Karnataka 560034</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Phone</h4>
+                                <p>+91 98765 43210<br>+91 80 4567 8900</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Opening Hours</h4>
+                                <p>Mon - Sun: 11:00 AM - 11:00 PM<br>Breakfast: 7:00 AM - 11:00 AM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5953897486397!2d77.61234931482193!3d12.934751690876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1456db3a5f89%3A0xe79f7e7f07c3d29b!2sKoramangala%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1625123456789!5m2!1sen!2sin"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="reservation-form">
+                    <div class="form-header">
+                        <h3>Place Your Order</h3>
+                        <p>Get delicious food delivered to your doorstep</p>
+                    </div>
+                    <form id="reservationForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                            <i class="fas fa-user"></i>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                            <i class="fas fa-phone"></i>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" name="date" required>
+                                <i class="fas fa-calendar"></i>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="time">Time</label>
+                                <input type="time" id="time" name="time" required>
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Delivery Address</label>
+                            <input type="text" id="address" name="address" placeholder="Enter your delivery address" required>
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Special Requests</label>
+                            <textarea id="message" name="message" placeholder="Any special requests or dietary requirements?"></textarea>
+                            <i class="fas fa-comment"></i>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit">
+                            <span>Order Now</span>
+                            <i class="fas fa-shopping-bag"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-pattern"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="Logo.jpeg" alt="Namma Rasooi Logo" class="logo-img">
+                        <span class="logo-text">Namma Rasooi</span>
+                    </a>
+                    <p>A fresh new destination for authentic Indian home cooking. Every dish tells a story of tradition, love, and the finest ingredients.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Our Menu</a></li>
+                        <li><a href="#specials">Special Dishes</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Our Menu</h4>
+                    <ul>
+                        <li><a href="#menu">South Indian</a></li>
+                        <li><a href="#menu">North Indian</a></li>
+                        <li><a href="#menu">Thalis</a></li>
+                        <li><a href="#menu">Biryani</a></li>
+                        <li><a href="#menu">Desserts</a></li>
+                        <li><a href="#menu">Beverages</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>
+                            <i class="fas fa-location-dot"></i>
+                            <span>123 Spice Lane, Koramangala, Bengaluru</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@nammarasooi.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Daily: 7 AM - 11 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Namma Rasooi | Authentic Indian Cuisine. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="closeCart" class="close-cart-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: ₹<span id="cartTotal">0</span></div>
+            <button id="proceedPayment" class="proceed-payment-btn">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <!-- Cart Floating Button -->
+    <button id="openCart" class="cart-fab" aria-label="Open cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartCount" class="cart-count">0</span>
+    </button>
+</body>
+</html>
